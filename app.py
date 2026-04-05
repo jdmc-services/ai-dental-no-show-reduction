@@ -40,7 +40,7 @@ high_risk_count = len(patients_df[patients_df["risk_level"] == "High"])
 medium_risk_count = len(patients_df[patients_df["risk_level"] == "Medium"])
 
 # -----------------------------
-# New buyer-facing header
+# Buyer-facing header
 # -----------------------------
 st.title("Recover Lost Revenue from Missed Dental Appointments")
 st.subheader(
@@ -50,35 +50,53 @@ st.subheader(
 st.markdown("---")
 
 # -----------------------------
-# Step 2: Quick Assessment Inputs
+# Quick Assessment Inputs
 # -----------------------------
 st.header("Quick Assessment")
 
 col_a, col_b, col_c = st.columns(3)
 
 with col_a:
-    appointments_per_day = st.number_input("Appointments per Day", min_value=1, value=20)
+    appointments_per_day = st.number_input(
+        "Appointments per Day",
+        min_value=1,
+        value=20
+    )
 
 with col_b:
-    avg_value = st.number_input("Average Appointment Value ($)", min_value=1, value=150)
+    avg_value = st.number_input(
+        "Average Appointment Value ($)",
+        min_value=1,
+        value=150
+    )
 
 with col_c:
-    no_show_rate = st.slider("No-Show Rate (%)", min_value=0, max_value=50, value=20)
+    no_show_rate = st.slider(
+        "No-Show Rate (%)",
+        min_value=0,
+        max_value=50,
+        value=20
+    )
 
 col_d, col_e = st.columns(2)
 
 with col_d:
     admin_hours = st.number_input(
-        "Weekly Staff Hours Spent on Reminders", min_value=0.0, value=10.0, step=0.5
+        "Weekly Staff Hours Spent on Reminders",
+        min_value=0.0,
+        value=10.0,
+        step=0.5
     )
 
 with col_e:
     hourly_rate = st.number_input(
-        "Average Hourly Staff Cost ($)", min_value=1, value=20
+        "Average Hourly Staff Cost ($)",
+        min_value=1,
+        value=20
     )
 
 # -----------------------------
-# Step 3: Business calculations
+# Business calculations
 # -----------------------------
 monthly_appointments = appointments_per_day * 20
 missed_appointments_est = monthly_appointments * (no_show_rate / 100)
@@ -90,7 +108,7 @@ admin_savings_weekly = hours_saved * hourly_rate
 admin_savings_monthly = admin_savings_weekly * 4
 
 # -----------------------------
-# Step 4: Estimated impact metrics
+# Estimated impact metrics
 # -----------------------------
 st.header("Your Estimated Impact")
 
@@ -107,7 +125,7 @@ st.info(
 st.markdown("---")
 
 # -----------------------------
-# Existing operational dashboard
+# Current operational snapshot
 # -----------------------------
 st.header("Current Practice Snapshot")
 
@@ -119,7 +137,9 @@ ops_col4.metric("Historical Lost Revenue", f"${historical_lost_revenue:,}")
 
 st.markdown("---")
 
+# -----------------------------
 # At-risk patients
+# -----------------------------
 st.subheader("At-Risk Patients")
 at_risk_df = patients_df[patients_df["risk_level"].isin(["High", "Medium"])][
     ["patient_id", "patient_name", "phone", "last_visit_date", "total_no_shows", "risk_level"]
@@ -128,7 +148,9 @@ st.dataframe(at_risk_df, use_container_width=True)
 
 st.markdown("---")
 
+# -----------------------------
 # Missed appointments
+# -----------------------------
 st.subheader("Missed Appointments")
 missed_df = merged_df[merged_df["status"] == "No Show"][
     [
@@ -145,14 +167,16 @@ st.dataframe(missed_df, use_container_width=True)
 
 st.markdown("---")
 
+# -----------------------------
 # Full appointment list
+# -----------------------------
 st.subheader("All Appointments")
 st.dataframe(merged_df, use_container_width=True)
 
 st.markdown("---")
 
 # -----------------------------
-# Existing business insight, refined
+# Business insight
 # -----------------------------
 st.subheader("Business Insight")
 st.info(
@@ -163,7 +187,7 @@ st.info(
 st.markdown("---")
 
 # -----------------------------
-# Existing revenue recovery simulator
+# Revenue recovery simulator
 # -----------------------------
 st.subheader("Revenue Recovery Simulator")
 recovery_rate = st.slider("Expected No-Show Reduction (%)", 0, 100, 30)
@@ -176,7 +200,7 @@ st.success(
 st.markdown("---")
 
 # -----------------------------
-# Step 5: Executive Summary
+# Executive Summary
 # -----------------------------
 st.header("Executive Summary")
 
@@ -207,14 +231,22 @@ st.write("3. Prioritize repeat no-show patients for targeted confirmation workfl
 st.markdown("---")
 
 # -----------------------------
-# Step 6: CTA
+# Stronger CTA section
 # -----------------------------
-st.subheader("Next Step")
+st.header("Get a Custom Revenue Recovery Plan")
+
+st.warning("Most practices underestimate how much revenue they are losing from no-shows.")
 
 st.write(
     """
-If you want a tailored breakdown of where your practice is losing time and revenue—and how to fix it quickly—request a private assessment.
+If you want a tailored breakdown of:
+
+- Where your practice is losing revenue
+- Which patients are most at risk
+- What automation will recover the fastest value
+
+Request a private assessment.
 """
 )
 
-st.markdown("[Request a Private Assessment](https://calendly.com/jdmcservices/30min)")
+st.markdown("### 👉 [Request a Private Assessment](https://calendly.com/jdmcservices/30min)")
