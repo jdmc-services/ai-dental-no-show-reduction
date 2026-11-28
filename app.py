@@ -42,9 +42,11 @@ medium_risk_count = len(patients_df[patients_df["risk_level"] == "Medium"])
 # -----------------------------
 # Buyer-facing header
 # -----------------------------
-st.title("Recover Lost Revenue from Missed Dental Appointments")
+st.title("Dental No-Show Demonstration — Synthetic Data")
+st.warning("Fictional demonstration only. All included patient-style records and sample values were created as fictional examples. Use fictional inputs only; do not submit real patient, employer, client, student, credential, or nonpublic information.")
+st.caption("Illustrative calculations, not measured practice outcomes. No patient outreach or scheduling integration is performed.")
 st.subheader(
-    "Estimate how much revenue your practice is losing from no-shows—and how automation can recover it without adding staff."
+    "Explore a fictional practice scenario and how selected assumptions affect potential revenue and administrative estimates."
 )
 
 st.markdown("---")
@@ -110,7 +112,8 @@ admin_savings_monthly = admin_savings_weekly * 4
 # -----------------------------
 # Estimated impact metrics
 # -----------------------------
-st.header("Your Estimated Impact")
+st.header("Illustrative Scenario Estimates")
+st.caption("Assumptions: 20 operating days per month; 30% recovery factor; 40% reduction in reminder administration time; four weeks per month for administrative estimates. These are hypothetical assumptions, not achieved outcomes or guaranteed savings.")
 
 impact_col1, impact_col2, impact_col3 = st.columns(3)
 impact_col1.metric("Monthly Lost Revenue", f"${lost_revenue_est:,.0f}")
@@ -118,8 +121,8 @@ impact_col2.metric("Recoverable Revenue", f"${recoverable_revenue:,.0f}")
 impact_col3.metric("Monthly Admin Cost Savings", f"${admin_savings_monthly:,.0f}")
 
 st.info(
-    f"Based on your inputs, your practice may be losing about ${lost_revenue_est:,.0f} per month from missed appointments. "
-    f"Basic automation could recover roughly ${recoverable_revenue:,.0f} in revenue and reduce manual administrative effort."
+    f"Under these fictional inputs, the model estimates about ${lost_revenue_est:,.0f} per month in potential missed-appointment value. "
+    f"The assumed 30% recovery factor models roughly ${recoverable_revenue:,.0f} in potential revenue; this is not a measured or guaranteed outcome."
 )
 
 st.markdown("---")
@@ -127,7 +130,7 @@ st.markdown("---")
 # -----------------------------
 # Current operational snapshot
 # -----------------------------
-st.header("Current Practice Snapshot")
+st.header("Fictional Practice Snapshot")
 
 ops_col1, ops_col2, ops_col3, ops_col4 = st.columns(4)
 ops_col1.metric("Total Appointments", total_appointments)
@@ -140,7 +143,7 @@ st.markdown("---")
 # -----------------------------
 # At-risk patients
 # -----------------------------
-st.subheader("At-Risk Patients")
+st.subheader("Fictional Patient-Style Records")
 at_risk_df = patients_df[patients_df["risk_level"].isin(["High", "Medium"])][
     ["patient_id", "patient_name", "phone", "last_visit_date", "total_no_shows", "risk_level"]
 ]
@@ -151,7 +154,7 @@ st.markdown("---")
 # -----------------------------
 # Missed appointments
 # -----------------------------
-st.subheader("Missed Appointments")
+st.subheader("Fictional Missed Appointments")
 missed_df = merged_df[merged_df["status"] == "No Show"][
     [
         "appointment_id",
@@ -170,7 +173,7 @@ st.markdown("---")
 # -----------------------------
 # Full appointment list
 # -----------------------------
-st.subheader("All Appointments")
+st.subheader("All Fictional Appointments")
 st.dataframe(merged_df, use_container_width=True)
 
 st.markdown("---")
@@ -180,8 +183,8 @@ st.markdown("---")
 # -----------------------------
 st.subheader("Business Insight")
 st.info(
-    f"Current analysis shows {no_show_count} missed appointments in your sample data, representing ${historical_lost_revenue:,} in unrealized revenue. "
-    f"High-risk patients account for the majority of repeat no-shows, indicating a strong opportunity for automated reminders, confirmations, and schedule recovery outreach."
+    f"The fictional dataset contains {no_show_count} missed appointments in the sample records, representing ${historical_lost_revenue:,} in unrealized revenue. "
+    f"The risk labels are simple counts-based demonstration categories. They do not predict clinical risk or establish that outreach will improve outcomes."
 )
 
 st.markdown("---")
@@ -194,7 +197,7 @@ recovery_rate = st.slider("Expected No-Show Reduction (%)", 0, 100, 30)
 potential_recovery = historical_lost_revenue * (recovery_rate / 100)
 
 st.success(
-    f"If no-shows are reduced by {recovery_rate}%, this practice could recover approximately ${potential_recovery:,.0f} per period."
+    f"If no-shows are reduced by {recovery_rate}%, the fictional scenario models approximately ${potential_recovery:,.0f} per period."
 )
 
 st.markdown("---")
@@ -206,13 +209,13 @@ st.header("Executive Summary")
 
 st.write(
     f"""
-Your practice may be losing approximately **${lost_revenue_est:,.0f} per month** due to missed appointments.
+The fictional scenario models approximately **${lost_revenue_est:,.0f} per month** due to missed appointments.
 
-With basic automation such as reminders, confirmations, and waitlist recovery, you could recover approximately **${recoverable_revenue:,.0f} monthly**.
+Applying the illustrative 30% recovery assumption models **${recoverable_revenue:,.0f} monthly**.
 
-Additionally, automating follow-ups could save about **{hours_saved:.1f} staff hours per week**, representing approximately **${admin_savings_monthly:,.0f} in monthly administrative savings**.
+Applying the illustrative 40% time-reduction assumption models about **{hours_saved:.1f} staff hours per week**, representing approximately **${admin_savings_monthly:,.0f} in monthly administrative savings**.
 
-In your current sample data, there are **{high_risk_count} high-risk patients** and **{medium_risk_count} medium-risk patients** who may require targeted outreach.
+In your current sample data, there are **{high_risk_count} high-risk patients** and **{medium_risk_count} medium-risk patients** in this demonstration; these labels are not clinical recommendations.
 
 The highest-impact opportunity is implementing automated patient communication workflows tied to scheduling, reminders, cancellations, and schedule recovery.
 """
@@ -233,9 +236,9 @@ st.markdown("---")
 # -----------------------------
 # Stronger CTA section
 # -----------------------------
-st.header("Get a Custom Revenue Recovery Plan")
+st.header("Discuss an Independent Advisory Engagement")
 
-st.warning("Most practices underestimate how much revenue they are losing from no-shows.")
+st.info("This public demonstration uses fictional data and does not establish real savings. Keep initial inquiries free of sensitive or confidential information.")
 
 st.write(
     """
